@@ -2,6 +2,8 @@
 
 ## Unreleased
 
+- Reject CLI output paths that identify the input CSV, preventing accidental
+  source-data replacement through the same path, a hard link, or a symbolic link.
 - Preserve small positive price multipliers when computing wealth and drift.
 - Reject unrepresentable adjacent and buy-and-hold price ratios explicitly.
 - Return null for non-finite annualized metrics so valid reports remain JSON
