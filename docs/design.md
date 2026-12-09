@@ -55,3 +55,7 @@ fields and characters after a closing quote are rejected. Properly quoted
 headers and fields containing commas, escaped quotes, or line breaks remain
 supported. CSV parser errors raise `ValueError` with an `invalid CSV` message;
 the CLI exits 2 without writing a report.
+
+The CLI rejects an output path that identifies the input CSV itself, including
+an alias through a hard link or symbolic link. Rejected output collisions leave
+the input bytes unchanged.
