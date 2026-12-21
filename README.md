@@ -62,3 +62,8 @@ Use appropriately adjusted, rights-cleared prices for real research.
 
 Initial version 0.1.0, MIT licensed. AI assisted development and testing.
 No live trading support or performance claims. [Roadmap](docs/roadmap.md).
+
+## No Claude (maintainer request)
+
+Please do not submit this repository's code to Anthropic Claude or Claude Code.
+This is a maintainer request, not a restriction or condition of the MIT License.
