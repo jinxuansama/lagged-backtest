@@ -47,8 +47,10 @@ not elapsed calendar time. Undefined Sharpe/volatility and non-finite
 annualized metrics return JSON `null`. Price ratios and wealth outside the
 finite, positive floating-point range are rejected.
 
-`--output report.json` saves the full deterministic report; `--periods-per-year`
-changes the frequency assumption. CLI exits 0 on success and 2 on invalid input.
+`--output report.json` saves the full deterministic report; the output must not
+refer to the input CSV, including through a hard link or symbolic link.
+`--periods-per-year` changes the frequency assumption. CLI exits 0 on success
+and 2 on invalid input.
 
 ## Research scope
 

@@ -199,5 +199,41 @@ class CliNumericalTests(unittest.TestCase):
                 self.assertIn(message, stderr)
 
 
+class CliOutputSafetyTests(unittest.TestCase):
+    def setUp(self):
+        directory = tempfile.TemporaryDirectory()
+        self.addCleanup(directory.cleanup)
+        self.path = Path(directory.name) / "prices.csv"
+        self.original = (
+            "date,close,signal\n"
+            "2026-01-01,100,0\n"
+            "2026-01-02,101,1\n"
+        ).encode()
+        self.path.write_bytes(self.original)
+
+    def test_output_cannot_overwrite_input_csv(self):
+        stdout, stderr = io.StringIO(), io.StringIO()
+        with contextlib.redirect_stdout(stdout), contextlib.redirect_stderr(stderr):
+            code = main([str(self.path), "--output", str(self.path)])
+        self.assertEqual(code, 2)
+        self.assertEqual(stdout.getvalue(), "")
+        self.assertIn("output path must not refer to the input CSV", stderr.getvalue())
+        self.assertEqual(self.path.read_bytes(), self.original)
+
+    def test_output_hard_link_to_input_is_rejected(self):
+        output = self.path.with_suffix(".json")
+        try:
+            output.hardlink_to(self.path)
+        except OSError as exc:
+            self.skipTest(f"hard links unavailable: {exc}")
+        stdout, stderr = io.StringIO(), io.StringIO()
+        with contextlib.redirect_stdout(stdout), contextlib.redirect_stderr(stderr):
+            code = main([str(self.path), "--output", str(output)])
+        self.assertEqual(code, 2)
+        self.assertEqual(stdout.getvalue(), "")
+        self.assertIn("output path must not refer to the input CSV", stderr.getvalue())
+        self.assertEqual(self.path.read_bytes(), self.original)
+
+
 if __name__ == "__main__":
     unittest.main()
